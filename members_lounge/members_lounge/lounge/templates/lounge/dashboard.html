@@ -1,0 +1,39 @@
+{% extends 'lounge/base.html' %}
+{% block title %}Dashboard | Members-Only Lounge{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <div class="topbar">
+    <span class="brand">Members-Only Lounge</span>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="link">Log out</button>
+    </form>
+  </div>
+
+  <div class="card">
+    {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+
+    <h1>Welcome back, {{ user.username }}.</h1>
+    <p class="sub">You are signed in. This page is visible to signed-in members only.</p>
+
+    <h2>Your membership</h2>
+    <table>
+      <tr><td class="k">Username</td><td>{{ user.username }}</td></tr>
+      <tr><td class="k">Member since</td><td>{{ user.date_joined|date:"F j, Y" }}</td></tr>
+      <tr><td class="k">Last sign-in</td><td>{{ user.last_login|date:"F j, Y, g:i A" }}</td></tr>
+      <tr><td class="k">Account type</td><td>{% if user.is_superuser %}Administrator{% else %}Member{% endif %}</td></tr>
+    </table>
+
+    <h2>Lounge perks</h2>
+    <ul class="perks">
+      <li>Priority seating at the lounge</li>
+      <li>Members-only events calendar</li>
+      <li>Complimentary welcome drink</li>
+    </ul>
+
+    <p class="note">Your session is tracked by a secure cookie and ends when you log out.</p>
+  </div>
+</div>
+{% endblock %}
